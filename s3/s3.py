@@ -18,6 +18,7 @@ bucket = args[3]
 key = args[4]
 file_path = args[5]
 content_type = args[6]
+region = args[7]
 
 if os.path.isfile(file_path):
     uploads = [(file_path, key)]
@@ -61,7 +62,7 @@ s3 = boto3.client(
     endpoint_url=endpoint,
     aws_access_key_id=access_key,
     aws_secret_access_key=secret_key,
-    region_name="us-east-1",
+    region_name=region,
     config=Config(
         signature_version="s3v4",
         s3={"addressing_style": "path"},

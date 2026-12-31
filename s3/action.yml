@@ -24,10 +24,10 @@ inputs:
     description: content_type (default application/octet-stream)
     required: false
     default: application/octet-stream
-  proxy:
-    description: proxy url
+  region:
+    description: region
     required: false
-    default: ""
+    default: "us-east-1"
 
 runs:
   using: composite
@@ -47,18 +47,6 @@ runs:
     - name: Upload to Bucket
       shell: bash
       run: |
-        proxy="${{ inputs.proxy }}"
-        if [[ "$proxy" =~ ^https?:// ]]; then
-          export HTTP_PROXY="$proxy"
-          export HTTPS_PROXY="$proxy"
-          export http_proxy="$proxy"
-          export https_proxy="$proxy"
-        elif [[ "$proxy" =~ ^socks5:// ]]; then
-          export HTTP_PROXY="$proxy"
-          export HTTPS_PROXY="$proxy"
-          export http_proxy="$proxy"
-          export https_proxy="$proxy"
-        fi
         source .venv/bin/activate
         python "$GITHUB_ACTION_PATH/s3.py" \
           "${{ inputs.s3_endpoint }}" \
@@ -67,4 +55,5 @@ runs:
           "${{ inputs.bucket }}" \
           "${{ inputs.file_name }}" \
           "${{ inputs.file_path }}" \
-          "${{ inputs.content_type }}"
+          "${{ inputs.content_type }}" \
+          "${{ inputs.region }}"
