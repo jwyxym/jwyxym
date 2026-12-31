@@ -8,7 +8,7 @@ from boto3.s3.transfer import TransferConfig
 from botocore.exceptions import ClientError
 
 args = sys.argv[1:]
-if len(args) != 7:
+if len(args) != 8:
     raise SystemExit('Usage: s3.py endpoint access_key secret_key bucket key file_path content_type')
 
 endpoint = args[0]
